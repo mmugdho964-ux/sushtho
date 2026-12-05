@@ -8,9 +8,9 @@ Aethermind (BRAC University Computer Club) · Round 1 · Track: Medical and Heal
 
 ## Links
 
-* Live mockup: \[paste your GitHub Pages / Netlify / Vercel link]
-* Pitch deck (PDF): \[paste your Google Drive link, set to "Anyone with the link can view"]
-* Video pitch: \[paste your YouTube link]
+* Live mockup: https://mmugdho964-ux.github.io/sushtho/
+* Pitch deck (PDF): https://drive.google.com/file/d/1BrbozySZs-FLin7uzTeMPML8EjRIx-6S/view?usp=sharing
+* Video pitch: https://youtu.be/ewnxogOmDLw?si=5b39b3ZHrS9N6Vba
 
 ## Problem
 
