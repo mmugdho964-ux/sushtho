@@ -1,0 +1,403 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sushtho: static mockup</title>
+<style>
+:root{--bg:#EEF3F0;--card:#fff;--ink:#0F2B2D;--mute:#53706D;--teal:#12806F;--on:#fff;--line:#D5E1DC;--warn:#FFF3DC;--warni:#6B4300;--ok:#E3F5EC;--oki:#0B5B3B;--bad:#FDE4E1;--badi:#8A1C12;--red:#C62828}
+@media (prefers-color-scheme:dark){:root{--bg:#0C1B1C;--card:#142B2D;--ink:#E6F0ED;--mute:#9DB8B3;--teal:#33B8A3;--on:#06201C;--line:#244245;--warn:#3A2E12;--warni:#F6D48F;--ok:#12382A;--oki:#9CE3C0;--bad:#3F1815;--badi:#FFB4AA;--red:#E57373}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,'Noto Sans Bengali','Hind Siliguri',sans-serif;display:flex;justify-content:center}
+.phone{width:100%;max-width:440px;min-height:100vh;display:flex;flex-direction:column}
+header{display:flex;justify-content:space-between;align-items:center;padding:16px 18px 8px}
+header b{font-size:22px}
+.lang{border:1.5px solid var(--teal);background:transparent;color:var(--teal);border-radius:99px;padding:4px 14px;font:inherit;cursor:pointer}
+.note{margin:0 18px 8px;padding:8px 12px;border-radius:10px;background:var(--warn);color:var(--warni);font-size:13px}
+main{flex:1;padding:0 18px 96px}
+.screen{display:none}.screen.active{display:block}
+h2{font-size:22px;margin:8px 0 12px}
+h3{font-size:17px;margin:0 0 6px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:12px}
+.card.warn{background:var(--warn);color:var(--warni);border-color:transparent}
+.card.ok{background:var(--ok);color:var(--oki);border-color:transparent}
+.card.danger{background:var(--bad);color:var(--badi);border-color:transparent}
+button{font:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.btn{display:block;width:100%;padding:14px;border:0;border-radius:12px;background:var(--teal);color:var(--on);font-weight:600;margin-top:8px;text-align:center;text-decoration:none}
+.btn.ghost{background:transparent;color:var(--teal);border:1.5px solid var(--teal)}
+.btn.red{background:var(--red);color:#fff}
+.btn:disabled{opacity:.45;cursor:default}
+textarea,input,select{width:100%;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;margin-top:8px}
+.mic{display:block;margin:8px auto;width:92px;height:92px;border-radius:50%;border:0;background:var(--teal);color:var(--on)}
+.mic.on{animation:pulse 1s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 18px rgba(18,128,111,.25)}}
+@media (prefers-reduced-motion:reduce){.mic.on{animation:none}}
+.center{text-align:center;color:var(--mute);margin:4px 0}
+.row{display:flex;gap:8px}.row>*{flex:1}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.chip{padding:8px 12px;border-radius:99px;border:1.5px solid var(--line);background:transparent;color:var(--ink)}
+.chip.sel{border-color:var(--teal);background:var(--teal);color:var(--on)}
+.badge{display:inline-block;font-size:12px;padding:2px 8px;border-radius:99px;background:var(--ok);color:var(--oki);margin-right:4px}
+.meta{color:var(--mute);font-size:14px}
+ul{margin:6px 0;padding-left:20px}
+li[contenteditable]{border-bottom:1px dashed var(--line);padding:2px 0;margin-bottom:4px}
+.pharm{display:flex;justify-content:space-between;gap:10px}
+.km{font-weight:700;color:var(--teal);white-space:nowrap}
+.mini{display:flex;gap:8px;margin-top:10px}.mini .btn{margin:0;padding:8px;font-size:14px}
+svg.map,svg.rx{width:100%;height:auto;border-radius:12px;background:var(--card);border:1px solid var(--line)}
+svg.map .p{fill:var(--teal)}svg.map .me{fill:#E28A1E}svg.map text{fill:var(--ink);font-size:11px}svg.map .rd{stroke:var(--line);stroke-width:6;fill:none}
+svg.rx line{stroke:var(--line);stroke-width:3}
+nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:440px;display:flex;background:var(--card);border-top:1px solid var(--line);padding:6px 4px calc(8px + env(safe-area-inset-bottom,0px))}
+nav button{flex:1;background:none;border:0;padding:10px 2px;color:var(--mute);font-size:14px}
+nav button.cur{color:var(--teal);font-weight:700}
+#toast{position:fixed;left:50%;bottom:84px;transform:translateX(-50%);max-width:400px;width:calc(100% - 36px);background:var(--ink);color:var(--bg);padding:12px 14px;border-radius:12px;font-size:14px;display:none;z-index:5}
+#toast.show{display:block}
+.fine{font-size:13px;color:var(--mute);margin-top:12px}
+.hide{display:none!important}
+</style>
+</head>
+<body>
+<div class="phone">
+<header><b>Sushtho</b><span><button class="lang" id="vg" aria-pressed="true"></button> <button class="lang" id="lang">English</button></span></header>
+<p class="note" data-t="note"></p>
+
+<main>
+<!-- 1. HOME -->
+<section class="screen active" id="home">
+  <h2 data-t="help"></h2>
+  <div class="card">
+    <button class="mic" id="mic" aria-label="Record">
+      <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>
+    </button>
+    <p class="center" id="status" data-t="tap"></p>
+    <textarea id="symptoms" rows="3" data-p="ph"></textarea>
+    <div class="meta" style="margin-top:10px" data-t="tryl"></div>
+    <div class="chips"><button class="chip" data-ex="medium" data-t="ex1"></button><button class="chip" data-ex="emergency" data-t="ex2"></button><button class="chip" data-ex="low" data-t="ex3"></button></div>
+    <button class="btn" id="check" disabled data-t="check"></button>
+  </div>
+  <div class="row">
+    <button class="btn ghost" data-go="scan" data-t="find"></button>
+    <button class="btn ghost" data-go="emergency" data-t="emerg"></button>
+  </div>
+</section>
+
+<!-- 1b. VOICE QUESTIONS -->
+<section class="screen" id="ask">
+  <h2 data-t="askt"></h2>
+  <div class="card">
+    <p id="q" style="font-size:19px;margin:0 0 8px"></p>
+    <button class="mic" id="qmic" aria-label="Answer"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
+    <p class="center" id="qs" data-t="qtap"></p>
+    <ul id="qa"></ul>
+    <button class="btn ghost" id="skip" data-t="skip"></button>
+  </div>
+</section>
+
+<!-- 2. RESULT -->
+<section class="screen" id="result">
+  <h2 id="rt"></h2>
+  <div class="card" id="rc"><p id="rs" style="margin:0"></p></div>
+  <div class="card"><h3 data-t="what"></h3><ul id="ra"></ul><button class="btn ghost" id="listen" data-t="listen"></button></div>
+  <div class="card" id="rsp"><b id="rspt"></b></div>
+  <a class="btn red hide" id="call" href="tel:999" data-t="call999"></a>
+  <button class="btn" id="rb" data-go="doctors"></button>
+  <p class="fine" data-t="disc"></p>
+</section>
+
+<!-- 3. DOCTORS -->
+<section class="screen" id="doctors">
+  <h2 data-t="docs"></h2>
+  <div class="card" data-doc="dn1">
+    <h3 data-t="dn1"></h3><div class="meta" data-t="dm1"></div>
+    <div class="chips"><button class="chip sel" data-t="s1"></button><button class="chip" data-t="s2"></button><button class="chip" data-t="s3"></button></div>
+    <button class="btn book" data-t="book"></button>
+  </div>
+  <div class="card" data-doc="dn2">
+    <h3 data-t="dn2"></h3><div class="meta" data-t="dm2"></div>
+    <div class="chips"><button class="chip sel" data-t="s4"></button><button class="chip" data-t="s5"></button></div>
+    <button class="btn book" data-t="book"></button>
+  </div>
+  <p class="fine" data-t="docfine"></p>
+</section>
+
+<!-- 4. BOOKED -->
+<section class="screen" id="booked">
+  <h2 data-t="bk"></h2>
+  <div class="card ok"><h3 id="bdoc"></h3><div id="bslot"></div></div>
+  <button class="btn" data-toast="jt" data-t="join"></button>
+  <button class="btn ghost" data-toast="jt" data-t="audio"></button>
+  <button class="btn ghost" data-go="scan" data-t="next"></button>
+</section>
+
+<!-- 5. SCAN PRESCRIPTION -->
+<section class="screen" id="scan">
+  <h2 data-t="st"></h2>
+  <div class="card">
+    <svg class="rx" viewBox="0 0 320 110" role="img" aria-label="Sample prescription"><line x1="24" y1="26" x2="200" y2="26"/><line x1="24" y1="48" x2="240" y2="48"/><line x1="24" y1="70" x2="180" y2="70"/><line x1="24" y1="92" x2="220" y2="92"/></svg>
+    <button class="btn" id="photo" data-t="photo"></button>
+    <p class="center" data-t="or"></p><button class="btn ghost" id="vsay" data-t="say"></button><p class="fine hide" id="heard2" data-t="said"></p><p class="fine" data-t="scanhint"></p>
+  </div>
+  <div class="card hide" id="rxbox">
+    <p class="center" id="reading" data-t="reading"></p>
+    <div class="hide" id="rxlist">
+      <h3 data-t="rx"></h3>
+      <ul><li contenteditable="true">Napa Suspension 120 mg/5 ml</li><li contenteditable="true">Orsaline-N</li><li contenteditable="true">Zinc Sulfate DT 20 mg</li></ul>
+      <button class="btn" data-go="medicine" data-t="findph"></button>
+    </div>
+  </div>
+</section>
+
+<!-- 6. MEDICINE: pharmacies with stock -->
+<section class="screen" id="medicine">
+  <h3 data-t="all"></h3>
+  <svg class="map" viewBox="0 0 320 170" role="img" aria-label="Sample map of nearby pharmacies">
+    <path class="rd" d="M0 120 C80 100 160 140 320 90"/><path class="rd" d="M110 0 C130 70 190 100 200 170"/>
+    <circle class="me" cx="160" cy="88" r="9"/><text x="172" y="92" data-t="you"></text>
+    <circle class="p" cx="128" cy="60" r="8"/><text x="40" y="52" data-t="p1"></text>
+    <circle class="p" cx="232" cy="48" r="8"/><text x="244" y="52" data-t="p2"></text>
+    <circle class="p" cx="206" cy="124" r="8"/><text x="218" y="128" data-t="p3"></text>
+  </svg>
+  <div class="card" style="margin-top:12px"><div class="pharm"><div><h3 data-t="p1"></h3><span class="badge" data-t="instock"></span><span class="badge" data-t="open24"></span><div class="meta" data-t="a1"></div></div><div class="km" data-t="k1"></div></div><div class="mini"><button class="btn" data-toast="samp" data-t="callb"></button><button class="btn ghost" data-toast="samp" data-t="dir"></button></div></div>
+  <div class="card"><div class="pharm"><div><h3 data-t="p2"></h3><span class="badge" data-t="instock"></span><div class="meta" data-t="a2"></div></div><div class="km" data-t="k2"></div></div><div class="mini"><button class="btn" data-toast="samp" data-t="callb"></button><button class="btn ghost" data-toast="samp" data-t="dir"></button></div></div>
+  <div class="card"><div class="pharm"><div><h3 data-t="p3"></h3><span class="badge" data-t="instock"></span><div class="meta" data-t="a3"></div></div><div class="km" data-t="k3"></div></div><div class="mini"><button class="btn" data-toast="samp" data-t="callb"></button><button class="btn ghost" data-toast="samp" data-t="dir"></button></div></div>
+  <div class="card warn"><b data-t="alt"></b><div class="meta" style="color:inherit" data-t="alt2"></div></div>
+  <p class="fine" data-t="pfine"></p>
+</section>
+
+<!-- 7. EMERGENCY -->
+<section class="screen" id="emergency">
+  <h2 data-t="emerg"></h2>
+  <div class="card">
+    <button class="btn ghost" id="esay" data-t="esay"></button>
+    <div class="chips"><button class="chip sel" data-kind data-t="kb"></button><button class="chip" data-kind data-t="km"></button></div>
+    <select aria-label="Blood group"><option>O+</option><option>A+</option><option>B+</option><option>AB+</option><option>O−</option></select>
+    <input data-p="det" id="edet">
+    <select aria-label="Area"><option data-t="ar1"></option><option data-t="ar2"></option><option data-t="ar3"></option></select>
+    <button class="btn red" data-toast="sent" data-t="send"></button>
+  </div>
+  <h3 data-t="open"></h3>
+  <div class="card"><b data-t="r1"></b><div class="meta" data-t="r1m"></div></div>
+  <div class="card"><b data-t="r2"></b><div class="meta" data-t="r2m"></div></div>
+  <p class="fine" data-t="disc"></p>
+</section>
+</main>
+
+<div id="toast" role="status"></div>
+<nav>
+  <button data-go="home" class="cur" data-t="n1"></button>
+  <button data-go="doctors" data-t="n2"></button>
+  <button data-go="scan" data-t="n3"></button>
+  <button data-go="emergency" data-t="n4"></button>
+</nav>
+</div>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+/* [English, Bangla] */
+const T={
+note:['Round 1 static mockup · sample data only','রাউন্ড ১ স্ট্যাটিক মকআপ · শুধু নমুনা তথ্য'],
+help:['How can we help?','কীভাবে সাহায্য করতে পারি?'],
+tap:['Tap the mic and describe the problem','মাইক চাপুন এবং সমস্যাটি বলুন'],
+listening:['Listening…','শুনছি…'],
+heard:['Here is what we heard. You can edit it.','যা শুনেছি তা এখানে। চাইলে ঠিক করে নিন।'],
+ph:['Or type here, in Bangla or English','অথবা এখানে বাংলা বা ইংরেজিতে লিখুন'],
+tryl:['Try an example:','একটি উদাহরণ দিন:'],
+ex1:['Child with fever','শিশুর জ্বর'],ex2:['Chest pain','বুকে ব্যথা'],ex3:['Mild cold','হালকা সর্দি'],
+check:['Check urgency','জরুরি অবস্থা যাচাই করুন'],
+find:['Find medicine','ওষুধ খুঁজুন'],emerg:['Emergency','জরুরি'],
+what:['What you can do now','এখন যা করতে পারেন'],
+listen:['Listen to this advice','পরামর্শটি শুনুন'],
+call999:['Call 999 now','এখনই ৯৯৯ এ কল করুন'],
+disc:['Guidance only, not a diagnosis. In an emergency call 999.','এটি শুধু পরামর্শ, রোগ নির্ণয় নয়। জরুরি অবস্থায় ৯৯৯ এ কল করুন।'],
+/* low */
+lo_t:['Low urgency','কম জরুরি'],
+lo_s:['Mild cold and cough for 2 days, no fever. Likely a common cold.','দুই দিন ধরে হালকা সর্দি ও কাশি, জ্বর নেই। সম্ভবত সাধারণ ঠান্ডা।'],
+lo_a1:['Rest and drink plenty of warm fluids','বিশ্রাম নিন এবং প্রচুর গরম তরল খান'],
+lo_a2:['Steam inhalation can ease a blocked nose','নাক বন্ধ থাকলে ভাপ নিলে আরাম হয়'],
+lo_a3:['See a doctor if you get fever, trouble breathing, or no better in 5 days','জ্বর, শ্বাসকষ্ট হলে বা ৫ দিনেও ভালো না হলে ডাক্তার দেখান'],
+lo_sp:['Specialist: not needed now','বিশেষজ্ঞ: এখন দরকার নেই'],
+lo_b:['Talk to a doctor anyway','তবুও ডাক্তারের সাথে কথা বলুন'],
+/* medium */
+me_t:['Medium urgency','মাঝারি জরুরি'],
+me_s:['Fever and loose stools for 3 days in a young child. Risk of dehydration.','ছোট শিশুর ৩ দিন ধরে জ্বর ও পাতলা পায়খানা। পানিশূন্যতার ঝুঁকি আছে।'],
+me_a1:['Give ORS in small, frequent sips','বারবার অল্প অল্প করে ORS খাওয়ান'],
+me_a2:['Keep feeding normally','স্বাভাবিক খাবার ও বুকের দুধ চালিয়ে যান'],
+me_a3:['Go to hospital if the child passes little urine, is very sleepy, or has blood in stool','প্রস্রাব কমে গেলে, খুব নিস্তেজ হলে বা পায়খানায় রক্ত থাকলে হাসপাতালে যান'],
+me_sp:['Suggested specialist: Pediatrician','প্রস্তাবিত বিশেষজ্ঞ: শিশু বিশেষজ্ঞ'],
+me_b:['See pediatricians','শিশু বিশেষজ্ঞ দেখুন'],
+/* emergency */
+em_t:['Emergency','জরুরি অবস্থা'],
+em_s:['Chest pain with sweating and trouble breathing. This may be life-threatening.','বুকে ব্যথা, ঘাম ও শ্বাসকষ্ট। এটি জীবনঝুঁকির হতে পারে।'],
+em_a1:['Call 999 now','এখনই ৯৯৯ এ কল করুন'],
+em_a2:['Sit down and stay calm. Do not walk or drive yourself','বসে থাকুন, শান্ত থাকুন। নিজে হাঁটবেন বা গাড়ি চালাবেন না'],
+em_a3:['Ask someone nearby to help you reach the closest hospital emergency room','কাছের কাউকে বলুন নিকটতম হাসপাতালের জরুরি বিভাগে নিয়ে যেতে'],
+em_sp:['Go to the nearest hospital emergency room now','এখনই নিকটতম হাসপাতালের জরুরি বিভাগে যান'],
+em_b:['Request blood or medicine','রক্ত বা ওষুধের অনুরোধ করুন'],
+/* doctors */
+docs:['Pediatricians','শিশু বিশেষজ্ঞ'],
+dn1:['Dr. Tanvir Ahmed','ডা. তানভীর আহমেদ'],dm1:['Pediatrician · Online (Dhaka) · Tk 600','শিশু বিশেষজ্ঞ · অনলাইন (ঢাকা) · ৬০০ টাকা'],
+dn2:['Dr. Nusrat Jahan','ডা. নুসরাত জাহান'],dm2:['Pediatrician · Online (Mymensingh) · Tk 550','শিশু বিশেষজ্ঞ · অনলাইন (ময়মনসিংহ) · ৫৫০ টাকা'],
+s1:['Today 6:00 PM','আজ সন্ধ্যা ৬:০০'],s2:['Today 8:00 PM','আজ রাত ৮:০০'],s3:['Tomorrow 10:00 AM','আগামীকাল সকাল ১০:০০'],
+s4:['Today 7:00 PM','আজ সন্ধ্যা ৭:০০'],s5:['Tomorrow 9:00 AM','আগামীকাল সকাল ৯:০০'],
+docfine:['Sample doctors for demonstration. Not real people.','ডাক্তারদের নাম নমুনা, বাস্তব ব্যক্তি নন।'],
+book:['Book','বুক করুন'],bk:['Booked','বুকিং হয়েছে'],
+join:['Join video call','ভিডিও কলে যোগ দিন'],
+audio:['Weak network? Join audio only','নেটওয়ার্ক দুর্বল? শুধু অডিওতে যোগ দিন'],
+jt:['The call opens here in the full version.','পূর্ণ সংস্করণে কল এখানে খুলবে।'],
+next:['Next: scan your prescription','পরের ধাপ: প্রেসক্রিপশন স্ক্যান করুন'],
+/* scan */
+st:['Scan your prescription','প্রেসক্রিপশন স্ক্যান করুন'],
+photo:['Take a photo (sample)','ছবি তুলুন (নমুনা)'],
+scanhint:['Works best with printed or clear handwriting. You can fix any name.','ছাপা বা স্পষ্ট হাতের লেখায় ভালো কাজ করে। ভুল নাম ঠিক করতে পারবেন।'],
+reading:['Reading prescription…','প্রেসক্রিপশন পড়ছি…'],
+rx:['We found 3 medicines. Tap a name to correct it.','৩টি ওষুধ পেয়েছি। ভুল হলে নামে চাপ দিয়ে ঠিক করুন।'],
+findph:['Find pharmacies with stock','স্টকসহ ফার্মেসি খুঁজুন'],
+/* pharmacies */
+all:['3 pharmacies near Sherpur Sadar have all 3 medicines','শেরপুর সদরের কাছে ৩টি ফার্মেসিতে তিনটি ওষুধই আছে'],
+you:['You','আপনি'],
+p1:['Sadar Medicine Corner','সদর মেডিসিন কর্নার'],p2:['Bazar Pharma Plus','বাজার ফার্মা প্লাস'],p3:['Hospital Road Pharmacy','হাসপাতাল রোড ফার্মেসি'],
+a1:['Town center','শহর কেন্দ্র'],a2:['Bazar','বাজার'],a3:['Hospital Road','হাসপাতাল রোড'],
+k1:['0.6 km','০.৬ কিমি'],k2:['1.2 km','১.২ কিমি'],k3:['1.9 km','১.৯ কিমি'],
+instock:['All 3 in stock','৩টিই আছে'],open24:['Open 24h','২৪ ঘণ্টা খোলা'],
+callb:['Call','কল করুন'],dir:['Directions','পথ দেখুন'],
+samp:['Sample action. It works in the full version.','নমুনা। পূর্ণ সংস্করণে কাজ করবে।'],
+alt:['Out of stock? We suggest the same medicine under another brand.','স্টক নেই? একই ওষুধ অন্য ব্র্যান্ডে দেখাব।'],
+alt2:['Zimax (out of stock) → Azithrocin (in stock nearby)','Zimax (স্টক নেই) → Azithrocin (কাছে আছে)'],
+pfine:['Pharmacy names and stock are sample data.','ফার্মেসির নাম ও স্টক নমুনা তথ্য।'],
+/* emergency form */
+kb:['Blood','রক্ত'],km:['Medicine','ওষুধ'],
+det:['Details (hospital, how urgent)','বিস্তারিত (হাসপাতাল, কতটা জরুরি)'],
+ar1:['Sherpur Sadar','শেরপুর সদর'],ar2:['Nakla','নকলা'],ar3:['Jhenaigati','ঝিনাইগাতী'],
+send:['Send urgent request','জরুরি অনুরোধ পাঠান'],
+sent2:['We heard you. Check the details and send.','আপনার কথা শুনেছি। বিস্তারিত দেখে পাঠান।'],
+sent:['Request sent to nearby pharmacies and donors (sample).','কাছের ফার্মেসি ও দাতাদের কাছে অনুরোধ পাঠানো হয়েছে (নমুনা)।'],
+open:['Open requests nearby','কাছের খোলা অনুরোধ'],
+r1:['O+ blood · Sherpur General Hospital · 2 km','O+ রক্ত · শেরপুর জেনারেল হাসপাতাল · ২ কিমি'],r1m:['12 minutes ago','১২ মিনিট আগে'],
+r2:['Insulin · Nakla · 3 km','ইনসুলিন · নকলা · ৩ কিমি'],r2m:['25 minutes ago','২৫ মিনিট আগে'],
+vgon:['🔊 Voice on','🔊 ভয়েস চালু'],vgoff:['🔇 Voice off','🔇 ভয়েস বন্ধ'],
+askt:['A few quick questions','কয়েকটি ছোট প্রশ্ন'],
+q1:['How old is the patient?','রোগীর বয়স কত?'],
+q2:['Since when, and is there any other problem?','কতদিন ধরে, আর অন্য কোনো সমস্যা আছে?'],
+qtap:['Tap the mic and answer out loud','মাইক চাপুন এবং মুখে উত্তর দিন'],
+skip:['Skip questions','প্রশ্ন বাদ দিন'],
+or:['or','অথবা'],say:['Say the medicine names','ওষুধের নাম বলুন'],
+said:['You said: Napa, Orsaline-N, Zinc','আপনি বলেছেন: নাপা, ওরস্যালাইন-এন, জিংক'],
+esay:['Say what you need','কী দরকার মুখে বলুন'],
+edet:['O+ blood needed at Sherpur General Hospital, very urgent','শেরপুর জেনারেল হাসপাতালে জরুরি O+ রক্ত দরকার'],
+esayp:['Say what you need, or fill in the form.','কী দরকার মুখে বলুন, অথবা ফর্ম পূরণ করুন।'],
+scanp:['Take a photo of your prescription, or say the medicine names.','প্রেসক্রিপশনের ছবি তুলুন, অথবা ওষুধের নাম বলুন।'],
+n1:['Home','হোম'],n2:['Doctors','ডাক্তার'],n3:['Medicine','ওষুধ'],n4:['Emergency','জরুরি']
+};
+const SAMPLE={medium:['My 3-year-old has had fever and loose stools for 3 days.','আমার ৩ বছরের বাচ্চার ৩ দিন ধরে জ্বর আর পাতলা পায়খানা।'],
+emergency:['Chest pain with sweating and trouble breathing.','বুকে ব্যথা করছে, ঘাম হচ্ছে আর শ্বাস নিতে কষ্ট হচ্ছে।'],
+low:['Mild cold and cough for 2 days, no fever.','দুই দিন ধরে হালকা সর্দি ও কাশি, জ্বর নেই।']};
+const PRE={low:'lo',medium:'me',emergency:'em'};
+const ANS={medium:[['3 years old','৩ বছর'],['For 3 days','৩ দিন ধরে']],emergency:[['58 years old','৫৮ বছর'],['Started 20 minutes ago','২০ মিনিট আগে শুরু হয়েছে']],low:[['25 years old','২৫ বছর'],['For 2 days','২ দিন ধরে']]};
+let voice=true,qi=0,lang='bn',lvl='medium',doc='dn1',slot='s1',statusKey='tap',booked=false;
+const t=k=>T[k][lang==='en'?0:1];
+
+function level(text){
+  if(/বুক|chest|শ্বাস|breath/i.test(text))return 'emergency';
+  if(/সর্দি|কাশি|cold|cough/i.test(text))return 'low';
+  return 'medium';
+}
+function renderResult(){
+  const p=PRE[lvl];
+  $('#rt').textContent=t(p+'_t');
+  $('#rs').textContent=t(p+'_s');
+  $('#ra').innerHTML=['1','2','3'].map(i=>'<li>'+t(p+'_a'+i)+'</li>').join('');
+  $('#rspt').textContent=t(p+'_sp');
+  $('#rb').textContent=t(p+'_b');
+  const e=lvl==='emergency';
+  $('#rc').className='card '+({low:'ok',medium:'warn',emergency:'danger'}[lvl]);
+  $('#rsp').className='card '+(e?'danger':lvl==='low'?'':'ok');
+  $('#call').classList.toggle('hide',!e);
+  $('#rb').dataset.go=e?'emergency':'doctors';
+  $('#rb').classList.toggle('ghost',e);
+}
+function apply(){
+  $$('[data-t]').forEach(el=>el.textContent=t(el.dataset.t));
+  $$('[data-p]').forEach(el=>el.placeholder=t(el.dataset.p));
+  $('#lang').textContent=lang==='en'?'বাংলা':'English';
+  $('#vg').textContent=t(voice?'vgon':'vgoff');$('#vg').setAttribute('aria-pressed',voice);
+  document.documentElement.lang=lang;
+  renderResult();
+  if(booked){$('#bdoc').textContent=t(doc);$('#bslot').textContent=t(slot)}
+}
+function speak(txt,force){
+  if((!voice&&!force)||!('speechSynthesis' in window))return;
+  speechSynthesis.cancel();
+  const u=new SpeechSynthesisUtterance(txt);u.lang=lang==='bn'?'bn-BD':'en-US';speechSynthesis.speak(u);
+}
+const SAY={result:()=>t(PRE[lvl]+'_t')+'. '+t(PRE[lvl]+'_s'),ask:()=>t('q'+(qi+1)),scan:()=>t('scanp'),medicine:()=>t('all'),emergency:()=>t('esayp'),booked:()=>t('bk')+'. '+t(doc)+', '+t(slot)};
+function go(id){
+  $$('.screen').forEach(s=>s.classList.toggle('active',s.id===id));
+  const tab={result:'home',booked:'doctors',medicine:'scan'}[id]||id;
+  $$('nav button').forEach(b=>b.classList.toggle('cur',b.dataset.go===tab));
+  scrollTo(0,0);
+  if(SAY[id])speak(SAY[id]());
+}
+function toast(k){const el=$('#toast');el.textContent=t(k);el.classList.add('show');clearTimeout(toast.h);toast.h=setTimeout(()=>el.classList.remove('show'),2600)}
+
+$$('[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go));
+$$('[data-toast]').forEach(b=>b.onclick=()=>toast(b.dataset.toast));
+
+/* Step 1: fake voice input and examples */
+function fill(l){
+  $('#symptoms').value=SAMPLE[l][lang==='en'?0:1];
+  $('#check').disabled=false;
+}
+$('#mic').onclick=()=>{
+  const m=$('#mic');
+  m.classList.add('on');statusKey='listening';$('#status').dataset.t=statusKey;$('#status').textContent=t(statusKey);
+  setTimeout(()=>{m.classList.remove('on');fill('medium');statusKey='heard';$('#status').dataset.t=statusKey;$('#status').textContent=t(statusKey)},1600);
+};
+$$('[data-ex]').forEach(b=>b.onclick=()=>fill(b.dataset.ex));
+$('#symptoms').oninput=e=>{$('#check').disabled=!e.target.value.trim()};
+function renderQ(){$('#q').textContent=t('q'+(qi+1))}
+$('#check').onclick=()=>{lvl=level($('#symptoms').value);renderResult();qi=0;$('#qa').innerHTML='';renderQ();go('ask')};
+$('#qmic').onclick=()=>{
+  const m=$('#qmic');if(m.classList.contains('on')||qi>1)return;
+  m.classList.add('on');
+  setTimeout(()=>{
+    m.classList.remove('on');
+    const li=document.createElement('li');li.textContent=ANS[lvl][qi][lang==='en'?0:1];$('#qa').appendChild(li);
+    qi++;
+    if(qi>1)setTimeout(()=>go('result'),900);else{renderQ();speak(t('q2'))}
+  },1300);
+};
+$('#skip').onclick=()=>go('result');
+$('#vg').onclick=()=>{voice=!voice;if(!voice&&'speechSynthesis' in window)speechSynthesis.cancel();apply()};
+
+/* Read the advice aloud (browser speech, for low-literacy users) */
+$('#listen').onclick=()=>{
+  const p=PRE[lvl];speak([t(p+'_t'),t(p+'_s'),t(p+'_a1'),t(p+'_a2'),t(p+'_a3')].join('. '),true);
+};
+
+/* Doctors: choose a slot and book */
+document.addEventListener('click',e=>{
+  const c=e.target.closest('.chip');
+  if(c&&!c.dataset.ex){c.parentElement.querySelectorAll('.chip').forEach(x=>x.classList.remove('sel'));c.classList.add('sel')}
+});
+$$('.book').forEach(b=>b.onclick=()=>{
+  const card=b.closest('[data-doc]');
+  doc=card.dataset.doc;slot=card.querySelector('.chip.sel').dataset.t;booked=true;
+  $('#bdoc').textContent=t(doc);$('#bslot').textContent=t(slot);
+  go('booked');
+});
+
+/* Prescription scan (simulated) */
+function scan(){
+  $('#rxbox').classList.remove('hide');$('#rxlist').classList.add('hide');$('#reading').classList.remove('hide');
+  setTimeout(()=>{$('#reading').classList.add('hide');$('#rxlist').classList.remove('hide')},1300);
+}
+$('#photo').onclick=()=>{$('#heard2').classList.add('hide');scan()};
+$('#vsay').onclick=()=>{$('#heard2').classList.remove('hide');scan()};
+$('#esay').onclick=()=>{$('#edet').value=t('edet');toast('sent2')};
+
+$('#lang').onclick=()=>{lang=lang==='en'?'bn':'en';apply()};
+apply();
+</script>
+</body>
+</html>
